@@ -80,22 +80,32 @@
       <p class="screen-hint">Pick the style that fits your schedule.</p>
       <div class="option-grid option-grid-three" id="dining-options"></div>
 
-      <!-- Shown after Continue on this screen. Recommendations come in Milestone 2. -->
-      <div class="summary-box" id="summary-box" hidden>
-        <h3>Your choices are saved ✅</h3>
-        <ul class="summary-list">
-          <li><strong>Craving:</strong> <span id="summary-category"></span></li>
-          <li><strong>Budget:</strong> <span id="summary-budget"></span></li>
-          <li><strong>Dining:</strong> <span id="summary-dining"></span></li>
-        </ul>
-        <p class="summary-note">Restaurant recommendations are coming in the next milestone.</p>
-        <button class="btn btn-secondary" id="start-over-button" type="button">Start over</button>
-      </div>
-
       <div class="nav-buttons" id="dining-nav">
         <button class="btn btn-secondary" id="dining-back" type="button">Back</button>
         <button class="btn btn-primary" id="dining-continue" type="button" disabled>Continue</button>
       </div>
+    </section>
+
+    <!-- SCREEN 5: RESULTS (restaurant recommendation) -->
+    <section class="screen" id="screen-results">
+      <h2>Your Food Match</h2>
+      <p class="screen-hint" id="results-counter">Here's a spot that fits your choices.</p>
+
+      <!-- The three choices the student made (filled in by main.js) -->
+      <div class="pref-chips" id="pref-chips"></div>
+
+      <!-- Only shown when there is no perfect match (filled in by main.js) -->
+      <div class="notice" id="results-notice" hidden></div>
+
+      <!-- The restaurant card (filled in by main.js) -->
+      <article class="restaurant-card" id="restaurant-card"></article>
+
+      <div class="results-buttons">
+        <button class="btn btn-primary" id="try-another-button" type="button">Try Another</button>
+        <button class="btn btn-secondary" id="change-prefs-button" type="button">Change Preferences</button>
+        <button class="btn btn-secondary" id="start-over-button" type="button">Start Over</button>
+      </div>
+      <p class="screen-hint results-single-note" id="single-note" hidden>This is the only match for your choices.</p>
     </section>
 
   </main>

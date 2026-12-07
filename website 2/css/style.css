@@ -330,34 +330,147 @@ button:focus-visible {
   font-size: 1rem;
 }
 
-/* ---------- 8. Summary box (end of screen 4) ---------- */
-.summary-box {
-  margin-top: 2rem;
-  padding: 1.75rem;
+/* ---------- 8. Results screen (Your Food Match) ---------- */
+/* Makes the "hidden" attribute always work, even on elements with their own display */
+[hidden] {
+  display: none !important;
+}
+
+/* The student's three choices, shown as small pills */
+.pref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.pref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
   background: var(--white);
+  border: 2px solid var(--crimson-light);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--crimson);
+}
+
+/* Yellow note shown when there is no perfect match */
+.notice {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--yellow-light);
   border-left: 8px solid var(--yellow);
+  border-radius: var(--radius);
+}
+
+.notice p {
+  margin: 0.4rem 0 0;
+}
+
+/* The restaurant card: image on the left, details on the right (desktop) */
+.restaurant-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  overflow: hidden;
+  background: var(--white);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-.summary-box[hidden],
-.nav-buttons[hidden] {
-  display: none;
+/* Image area. The emoji placeholder sits behind any real photo. */
+.card-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  background: var(--yellow-light);
 }
 
-.summary-box h3 {
-  font-size: 1.5rem;
+.card-image-placeholder {
+  font-size: 6rem;
+  line-height: 1;
 }
 
-.summary-list {
-  margin: 1rem 0;
-  padding: 0;
-  list-style: none;
+.card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.summary-note {
-  margin: 0 0 1.25rem;
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.8rem;
+}
+
+.card-area {
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 700;
+  font-size: 0.95rem;
   color: var(--text-soft);
+}
+
+.card-description {
+  margin: 0 0 1rem;
+}
+
+.card-details {
+  margin: 0 0 1.25rem;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--grey-border);
+  font-size: 0.98rem;
+}
+
+.detail-row dt {
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.detail-row dd {
+  margin: 0;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Links styled as buttons need these so they look like the other buttons */
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.card-links .btn {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.98rem;
+}
+
+.results-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.results-single-note {
+  margin: 1rem 0 0;
 }
 
 /* ---------- 9. Responsive: tablets and phones ---------- */
@@ -384,6 +497,15 @@ button:focus-visible {
   .option-grid-three {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Stack the restaurant card: image on top, details below */
+  .restaurant-card {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    min-height: 180px;
+  }
 }
 
 @media (max-width: 520px) {
@@ -407,5 +529,18 @@ button:focus-visible {
     flex: 1;
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .results-buttons .btn {
+    flex: 1 1 100%;
+  }
+
+  .card-links .btn {
+    flex: 1 1 100%;
   }
 }
